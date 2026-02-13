@@ -1,9 +1,11 @@
 .venv/
+.pytest_cache/
 __pycache__/
 *.py[cod]
 *.sqlite3
 *.db
 *.log
+.DS_Store
 src/*.egg-info/
 src/**/__pycache__/
 *.egg-info/

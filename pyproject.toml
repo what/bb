@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bb"
+version = "0.1.0"
+description = "Bible reading tracker CLI for the Horner system"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "James" }]
+
+[project.optional-dependencies]
+bot = ["python-telegram-bot[job-queue]>=21.0"]
+
+[project.scripts]
+bb = "bb.cli:main"
+bb-bot = "bb.bot:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

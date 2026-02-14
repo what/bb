@@ -245,3 +245,4 @@ Bot uses the exact same library services as CLI for all reads/writes.
 - Added optional daily reminder scheduling (`BB_BOT_REMINDER_TIME`, `TZ`) in polling mode.
 - Added `bb-bot --chat-ids` helper to discover chat IDs from recent Telegram updates for allowlist setup.
 - Added local `.env` support for both CLI and bot entrypoints for development/testing convenience.
+- Added Docker support scaffolding: `Dockerfile`, `.dockerignore`, and `docker-compose.yml` (bot + CLI services).

@@ -11,6 +11,45 @@ uv run bb complete
 uv run bb status
 ```
 
+## Docker
+
+Build the image:
+
+```bash
+docker compose build
+```
+
+Initialize the reading plan (one-time):
+
+```bash
+docker compose run --rm cli init --tz America/Chicago
+```
+
+Run the bot continuously:
+
+```bash
+docker compose up -d bot
+```
+
+Run ad-hoc CLI commands against the same persistent DB volume:
+
+```bash
+docker compose run --rm cli status
+docker compose run --rm cli next
+docker compose run --rm cli complete
+```
+
+Discover Telegram chat IDs from recent updates:
+
+```bash
+docker compose run --rm bot --chat-ids
+```
+
+Notes:
+- The bot/CLI use a persistent Docker volume (`bb_data`) for SQLite data.
+- `docker-compose.yml` sets `BB_DB_PATH=/data/plan.db` inside containers.
+- Environment values are loaded from `.env` via `env_file`.
+
 Local `.env` support is built in. For testing:
 
 ```bash

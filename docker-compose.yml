@@ -1,0 +1,27 @@
+services:
+  bot:
+    build: .
+    image: bb:local
+    container_name: bb-bot
+    entrypoint: ["bb-bot"]
+    env_file:
+      - .env
+    environment:
+      BB_DB_PATH: /data/plan.db
+    volumes:
+      - bb_data:/data
+    restart: unless-stopped
+
+  cli:
+    image: bb:local
+    profiles: ["tools"]
+    entrypoint: ["bb"]
+    env_file:
+      - .env
+    environment:
+      BB_DB_PATH: /data/plan.db
+    volumes:
+      - bb_data:/data
+
+volumes:
+  bb_data:
